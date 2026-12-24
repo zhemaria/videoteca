@@ -25,6 +25,6 @@ fs.forEach(function(f){
 });
 document.getElementById('abrir').addEventListener('click',function(){fs.forEach(function(f){f.open=true;});});
 document.getElementById('cerrar').addEventListener('click',function(){fs.forEach(function(f){f.open=false;});});
-function ir(){var f=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(f&&f.classList.contains('ficha')){f.open=true;requestAnimationFrame(function(){f.scrollIntoView();f.querySelector('summary').focus({preventScroll:true});});}}
+function ir(){var f=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(f&&f.classList.contains('docente')){f.closest('.ficha').open=true;f.open=true;requestAnimationFrame(function(){f.scrollIntoView();f.querySelector('summary').focus({preventScroll:true});});return;}if(f&&f.classList.contains('ficha')){f.open=true;requestAnimationFrame(function(){f.scrollIntoView();f.querySelector('summary').focus({preventScroll:true});});}}
 addEventListener('hashchange',ir);document.querySelectorAll('a.video').forEach(function(a){a.addEventListener('click',function(){if(a.hash===location.hash)ir();});});ir();
 })();
